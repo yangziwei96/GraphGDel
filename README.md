@@ -10,7 +10,11 @@ GraphGDel predicts candidate gene deletion strategies for growth-coupled product
 
 ![GraphGDel sequence encoders, metabolite graph and gene status predictor](docs/figures/overview.png)
 
-Gene-M and Meta-M encode amino acid sequences and SMILES with LSTMs. Graph-M uses two graph convolutional layers to represent each metabolite in its network. Pred-M combines the gene, target and graph representations to score gene retention.
+1. **Encode proteins and metabolites.** Gene-M reads the amino acid sequence of each gene’s protein. Meta-M reads each metabolite’s SMILES string. Both use LSTM autoencoders trained to reconstruct their input sequences.
+2. **Locate the target in the network.** The graph connects metabolites that share a reaction. Graph-M starts with the molecular features from Meta-M and uses two graph convolutional layers to gather information from neighbors up to two edges away.
+3. **Predict a deletion strategy.** For each gene, Pred-M combines the protein features with the target’s molecular and network features to score gene retention. Genes scoring below the model’s threshold form the candidate deletion set.
+
+The paper’s classifier concatenates the three feature vectors. The bundled models use [element-wise products](docs/custom-data.md#prediction-model) so that the contribution of each protein feature can vary with the target.
 
 ## Installation
 
